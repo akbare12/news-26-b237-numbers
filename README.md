@@ -1,8 +1,8 @@
 # THE WORLD IN ONE DAY — Thursday 26 November 2026
 
-[![news-image-20261126 bounty](https://make.fun/bounty/news-image-20261126)](https://github.com/akbare12/news-26-b237-numbers)
-[![make.fun leaderboard news-image-20261126](https://make.fun/bounty/news-image-20261126)](https://github.com/akbare12/news-26-b237-numbers)
-[![akbare12/news-26-b237-numbers on make.fun](https://make.fun/bounty/news-image-20261126)](https://github.com/akbare12/news-26-b237-numbers)
+[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/akbare12/news-26-b237-numbers/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
+[![reward](https://make.fun/badge/news-image-20261126/akbare12/news-26-b237-numbers/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 
 One front page that sums up Thursday 26 November 2026: the 100th Macy's
 Thanksgiving Parade postponed by weather for the first time, the IRGC
