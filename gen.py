@@ -82,7 +82,7 @@ CARDS = [
     ("UK NET MIGRATION FALLS TO 77,000",
      "Net migration drops to its lowest since 1997 outside the pandemic, "
      "figures for the year to June show.",
-     "C", "plane", "ONS"),
+     "C", "migration", "ONS"),
     ("RUSSIA APPROVES RECORD POST-SOVIET MILITARY BUDGET",
      "Moscow signs off its biggest defence budget since the Soviet era "
      "as the war in Ukraine grinds on.",
@@ -169,7 +169,6 @@ DATECHECK = [
 PINS = [
     (1, "NEW YORK", 40.71, -74.00),
     (2, "KHASAB", 26.18, 56.24),
-    (3, "WASHINGTON", 38.90, -77.03),
     (4, "GAZA", 31.42, 34.35),
     (5, "KYIV", 50.45, 30.52),
     (6, "BOGOR", -6.60, 106.80),
@@ -248,6 +247,7 @@ def scene(d, x, y, w, h, kind):
              "court": (210, 208, 196), "factory": (200, 196, 180),
              "rocket": (24, 38, 66), "plane": (190, 208, 222),
              "flame": (222, 178, 130), "building": (206, 200, 186),
+             "migration": (196, 208, 222),
              "store": (214, 204, 178), "default": (210, 204, 188)}
     sky = skies.get(kind, skies["default"])
     d.rectangle([x, y, x + w, y + h], fill=sky)
@@ -290,6 +290,22 @@ def scene(d, x, y, w, h, kind):
         d.polygon([(cx, gy - 26), (cx - 5, gy - 12), (cx + 5, gy - 12)],
                   fill=NAVY)
         d.rectangle([x + 8, gy - 18, x + w - 8, gy], fill=(70, 70, 76))
+        # impact burst where the missile meets the mall roof
+        for bx, by, br in ((cx - 8, gy - 22, 5), (cx + 7, gy - 24, 6),
+                           (cx, gy - 28, 4)):
+            d.ellipse([bx - br, by - br, bx + br, by + br],
+                      fill=(255, 140, 0))
+    elif kind == "migration":
+        # falling trend line (lowest since 1997) + three travellers
+        pts = [(x + 8, y + 10), (x + int(w * 0.35), y + 16),
+               (x + int(w * 0.65), y + 26), (x + w - 8, gy - 8)]
+        d.line(pts, fill=RED, width=3)
+        for px_, py_ in pts:
+            d.ellipse([px_ - 3, py_ - 3, px_ + 3, py_ + 3], fill=NAVY)
+        for i in range(3):
+            bx = x + 16 + i * 18
+            d.ellipse([bx - 4, gy - 14, bx + 4, gy - 6], fill=NAVY)
+            d.rectangle([bx - 4, gy - 6, bx + 4, gy], fill=NAVY)
     elif kind == "mine":
         d.polygon([(x, gy), (x + w * 0.3, y + 8), (x + w * 0.7, y + 8),
                    (x + w, gy)], fill=(60, 48, 32))
@@ -388,14 +404,22 @@ def draw_map(d, x, y, w, h):
                 d.ellipse([gx - 1, gy - 1, gx + 1, gy + 1], fill=TAND)
             gx += step
         gy += step
+    # Pin 10 (London) sits 6px from pin 13 (Cologne) at this scale, so its
+    # circle would be hidden behind pin 13. Draw it offset up-left with a
+    # thin leader line to its true position; coordinates stay true.
     for n, name, lat, lon in PINS:
         px_, py_ = px(lon, lat)
-        d.ellipse([px_ - 9, py_ - 9, px_ + 9, py_ + 9], fill=RED,
+        dx, dy = (-16, -12) if n == 10 else (0, 0)
+        if dx or dy:
+            d.line([(px_, py_), (px_ + dx, py_ + dy)], fill=NAVY, width=1)
+            d.ellipse([px_ - 2, py_ - 2, px_ + 2, py_ + 2], fill=RED)
+        cx_, cy_ = px_ + dx, py_ + dy
+        d.ellipse([cx_ - 9, cy_ - 9, cx_ + 9, cy_ + 9], fill=RED,
                   outline=(255, 255, 255), width=2)
-        d.text((px_, py_), str(n), font=F(SANSB, 9), fill=(255, 255, 255),
+        d.text((cx_, cy_), str(n), font=F(SANSB, 9), fill=(255, 255, 255),
                anchor="mm")
-        if n in (1, 2, 5, 6):
-            d.text((px_ + 11, py_ - 6), name, font=F(SANSB, 8), fill=NAVY)
+        if n in (1, 2, 5, 6, 10):
+            d.text((cx_ + 11, cy_ - 6), name, font=F(SANSB, 8), fill=NAVY)
     return px
 
 
@@ -423,7 +447,7 @@ def main():
         assert bad not in alltext, "cross-date number: " + bad
     for n, name, lat, lon in PINS:
         assert -90 <= lat <= 90 and -180 <= lon <= 180, name
-    pin_expect = {1: (40.71, -74.0), 2: (26.18, 56.24), 3: (38.9, -77.03),
+    pin_expect = {1: (40.71, -74.0), 2: (26.18, 56.24),
                   4: (31.42, 34.35), 5: (50.45, 30.52), 6: (-6.6, 106.8),
                   10: (51.5, -0.12), 12: (13.76, 100.5), 13: (50.94, 6.96)}
     for n, name, lat, lon in PINS:
